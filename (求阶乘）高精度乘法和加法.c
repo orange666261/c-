@@ -23,11 +23,11 @@ int main()
             carry /= 10;
             len_fact++; 
         }
-        carry = 0;
+        carry = 0;//防御性编程
         int j = 0;
         while (j < len_fact || j < len_sum || carry > 0)
 		 {
-            int f = (j < len_fact) ? fact[j] : 0; 
+            int f = (j < len_fact) ? fact[j] : 0; //俩都是为了防止读到超出有效长度部分的垃圾值
             int s = (j < len_sum) ? sum[j] : 0;
             int temp = f + s + carry;
             sum[j] = temp % 10; 
