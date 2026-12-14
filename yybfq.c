@@ -15,10 +15,10 @@ typedef struct PlaylistManager
 {
 	Song *head;
 	Song *tail;
-	Song *current;
+	Song *current;//当前播放的歌曲
 	int song_count;
 }PlaylistManager;
-void init_manager(PlaylistManager *man)
+void init_manager(PlaylistManager *man)//音乐播放器初始化
 {
 	man->head=NULL;
 	man->tail=NULL;
@@ -33,7 +33,7 @@ void add_song(PlaylistManager *manager,const char *title,const char *artist,cons
 	strcpy(new_code->filepath,filepath);
 	new_code->id=manager->song_count+1;
 	new_code->next=NULL;
-	if(manager->head==NULL)
+	if(manager->head==NULL)//列表为空则新歌曲是头也是尾
 	{
 		manager->head=new_code;
 		manager->tail=new_code;
