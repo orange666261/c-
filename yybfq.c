@@ -62,7 +62,7 @@ int load_songs_from_file(PlaylistManager *manager,const char *filename)
 		printf("已添加歌曲%s-%s\n",t,a);
 		cnt++;
 	}
-	fclose(fp);
+	fclose(fp);//记住打开文件一定要关闭
 	printf("从文件成功加载%d首歌曲\n",cnt);
 	return cnt;
 }
@@ -75,7 +75,7 @@ void display_playlist(PlaylistManager *manager)
 	}
 	printf("\n播放列表（%d首歌曲）\n",manager->song_count);
 	Song *p=manager->head;
-	int idx=1;
+	int idx=1;//这个是歌曲的序号
 	while(p!=NULL)
 	{
 		printf("%d.%-15s-%-12s (%s)\n",idx,p->title,p->artist,p->filepath);
@@ -101,14 +101,14 @@ int delete_songs_by_title(PlaylistManager *manager,const char *title)
 			}
 			else
 			{
-				pre->next=p->next;
+				pre->next=p->next;//先把要被删的歌的前面断了，并且把pre指向到被删的歌的下一首歌
 			}
 			if(p==manager->tail)//若p是尾指针，那么此时tail仍悬在free掉的节点上，若不将其更新为pre那首歌，后续追加歌曲时就是野指针写入，会崩溃或者数据错乱
 			{
 				manager->tail=pre;
 			}
 			Song *temp=p;
-			p=p->next;//防止p变成野指针
+			p=p->next;//防止p变成野指针，并且移动p到下一首歌，此时p与pre仍是一前一后的关系
 			printf("删除歌曲：%s-%s（path：%s）\n",temp->title,temp->artist,temp->filepath);
 			free(temp);
 			manager->song_count--;
@@ -116,7 +116,7 @@ int delete_songs_by_title(PlaylistManager *manager,const char *title)
 		}
 		else//未匹配就往后遍历
 		{
-			pre=p;
+			pre=p;//前面的先挪上来
 			p=p->next;
 		}
 	}
