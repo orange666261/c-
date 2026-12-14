@@ -40,14 +40,15 @@ void add_song(PlaylistManager *manager,const char *title,const char *artist,cons
 	}
 	else
 	{
-		manager->tail->next=new_code;
+		manager->tail->next=new_code;//永远都是变成倒数第二的先指向新歌曲，不然就找不到原本的最后一首歌来连上了
 		manager->tail=new_code;
 	}
 	manager->song_count++;
 }
 int load_songs_from_file(PlaylistManager *manager,const char *filename)
 {
-	FILE *fp=fopen(filename,"r");//fopen的第一个参数我直接填字符串就行，因为字符串在c中本身就是const char *类型，你传进来的是char *也可以，因为char *比const char *还宽松，要用的时候函数的参数直接填字符串就行（也就是填文件名）
+	FILE *fp=fopen(filename,"r");//fopen的第一个参数我直接填字符串就行，因为字符串在c中本身就是const char *类型
+	//你传进来的是char *也可以，因为char *比const char *还宽松，要用的时候函数的参数直接填字符串就行（也就是填文件名）
 	if(fp==NULL)
 	{
 		printf("文件%s打开失败！\n",filename);
