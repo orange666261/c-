@@ -146,7 +146,7 @@ int play_song_by_title(PlaylistManager *manager,const char *title)
 			play_audio_windows(p->filepath);
 			return 1;
 		}
-		p=p->next;
+		p=p->next;//不对就下一首
 	}
 	printf("未找到该歌曲！\n");
 	return 0;
