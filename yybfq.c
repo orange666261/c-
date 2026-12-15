@@ -126,7 +126,8 @@ int delete_songs_by_title(PlaylistManager *manager,const char *title)
 void play_audio_windows(const char *filename)
 {
 	char command[512];
-	sprintf(command,"start \"\" \"%s\"",filename);//这个是在把调用系统默认播放器播放音频的命令写入command
+	sprintf(command,"start \"\" \"%s\"",filename);//这个是在把调用系统默认播放器播放音频的命令写入command,不用strcpy是因为他不能像sprintf那样有格式的输入字符串
+	//并且strcpy是纯复制，没得像sprintf一样写入变量
 	int ret=system(command);//system函数用于暂停程序并执行括号内的命令,命令执行失败会返回非0退出码
 	if(ret!=0)
 	{
@@ -138,7 +139,7 @@ int play_song_by_title(PlaylistManager *manager,const char *title)
 	Song *p=manager->head;
 	while(p!=NULL)
 	{
-		if(strcmp(p->title,title)==0)
+		if(strcmp(p->title,title)==0)//字符串比较函数，完全相同返回0
 		{
 			manager->current=p;
 			printf("Found File！！已播放标题为\"%s\"的歌曲\n",p->title);
