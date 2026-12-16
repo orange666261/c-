@@ -13,9 +13,9 @@ struct Record
 int load_records(struct Record res[],int max_count)
 {
 	FILE *fp;
-	if((fp=fopen("C:/Users/»ÆÁÁ/Desktop/score.txt","r"))==NULL)
+	if((fp=fopen("C:/Users/é»„äº®/Desktop/score.txt","r"))==NULL)
 	{
-		printf("ÎÄ¼ş´ò¿ªÊ§°Ü") ;
+		printf("æ–‡ä»¶æ‰“å¼€å¤±è´¥") ;
 		exit(1); 
 	}
 	int cnt=0;
@@ -34,7 +34,7 @@ int load_records(struct Record res[],int max_count)
 void show_records(struct Record rec[],int count)
 {
 	int i;
-	printf("±àºÅ\tĞÕÃû\t·´Ó¦Ê±¼ä£¨ms£©\t¼ÇÂ¼Ê±¼ä\n---------------------------------------------\n");
+	printf("ç¼–å·\tå§“å\tååº”æ—¶é—´ï¼ˆmsï¼‰\tè®°å½•æ—¶é—´\n---------------------------------------------\n");
 	for(i=0;i<count;i++)
 	{
 		printf("%d\t%s\t%d\t%s %s\n",i,rec[i].name,rec[i].ms,rec[i].date,rec[i].time_str);
@@ -44,11 +44,11 @@ void add_records(struct Record res[],int *count,struct Record new_rec,int max_co
 {
 	if(*count>=max_count)
 	{
-		printf("¼ÇÂ¼ÒÑÂú£¬ÎŞ·¨Ìí¼Ó£¡\n");
+		printf("è®°å½•å·²æ»¡ï¼Œæ— æ³•æ·»åŠ ï¼\n");
 		return;
 	}
 	res[*count]=new_rec;
-	FILE *fp=fopen("C:/Users/»ÆÁÁ/Desktop/score.txt","a");
+	FILE *fp=fopen("C:/Users/é»„äº®/Desktop/score.txt","a");
 	if(fp!=NULL)
 	{
 		fprintf(fp,"%s %d %s %s\n",new_rec.name,new_rec.ms,new_rec.date,new_rec.time_str);
@@ -65,27 +65,27 @@ int main()
 	while(1)
 	{
 		total=load_records(rec,Max_count);
-		printf("ÒÑ´Óscore.txtÖĞ¶ÁÈ¡%dÌõ¼ÇÂ¼¡£\n",total);
-		printf("----------·´Ó¦ËÙ¶È²âÊÔ----------\n1.¿ªÊ¼ÓÎÏ·\n2.²é¿´³É¼¨\n0.ÍË³ö\nÇëÑ¡Ôñ£º");
+		printf("å·²ä»score.txtä¸­è¯»å–%dæ¡è®°å½•ã€‚\n",total);
+		printf("----------ååº”é€Ÿåº¦æµ‹è¯•----------\n1.å¼€å§‹æ¸¸æˆ\n2.æŸ¥çœ‹æˆç»©\n0.é€€å‡º\nè¯·é€‰æ‹©ï¼š");
 		scanf("%d",&k);
 		getchar();
 		if(k==1)
 		{
 			srand((unsigned int)time(NULL));
-			printf("\n\n(Ëæ»úµÈ´ı...)\n\n");
+			printf("\n\n(éšæœºç­‰å¾…...)\n\n");
 			delay_ms=(rand()%2000)+1000;
 			Sleep(delay_ms);
-			printf("ÏÖÔÚ°´Enter£¡");
+			printf("ç°åœ¨æŒ‰Enterï¼");
 			start=GetTickCount();
 			getchar();
 			end=GetTickCount();
-			printf("ÄãµÄ·´Ó¦Ê±¼äÎª£º%luºÁÃë\n",end-start);
-			printf("ÊÇ·ñ±£´æ±¾´Î³É¼¨£¿(y or n):");
+			printf("ä½ çš„ååº”æ—¶é—´ä¸ºï¼š%luæ¯«ç§’\n",end-start);
+			printf("æ˜¯å¦ä¿å­˜æœ¬æ¬¡æˆç»©ï¼Ÿ(y or n):");
 			scanf("%c",&w);
 			if(w=='y')
 			{
 				struct Record temp;
-				printf("ÇëÊäÈëĞÕÃû£º");
+				printf("è¯·è¾“å…¥å§“åï¼š");
 				scanf("%s",temp.name);
 				temp.ms=(int)(end-start);
 				time_t t=time(NULL);
@@ -93,7 +93,7 @@ int main()
 				strftime(temp.date,sizeof(temp.date),"%Y-%m-%d",tm_info);
 				strftime(temp.time_str,sizeof(temp.time_str),"%H:%M:%S",tm_info);
 				add_records(rec,&total,temp,Max_count);
-				printf("³É¼¨ÒÑ±£´æµ½score.txt¡£\n");
+				printf("æˆç»©å·²ä¿å­˜åˆ°score.txtã€‚\n");
 			}
 			else if(w=='n')
 			{
@@ -101,7 +101,7 @@ int main()
 			}
 			else
 			{
-				printf("ÊäÈë´íÎó£¡");
+				printf("è¾“å…¥é”™è¯¯ï¼");
 				break;;
 			}
 		}
@@ -115,7 +115,7 @@ int main()
 		}
 		else
 		{
-			printf("Ñ¡ÔñÎŞĞ§£¡\n");
+			printf("é€‰æ‹©æ— æ•ˆï¼\n");
 		}
 	}
 	return 0;
