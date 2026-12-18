@@ -1,34 +1,57 @@
 #include<stdio.h>
-#include<stdlib.h>
-int a[5000000];
-int cmp(const void *a,const void *b)
+int pan(char (*b)[100],int i,int j,int m,int n)
 {
-	int x=*(int *)a;
-	int y=*(int *)b;
-	return x-y;
+	int cnt=0;
+	int dx[8]={1,1,1,0,0,-1,-1,-1},dy[8]={-1,0,1,-1,1,-1,1,0};
+	for(int k=0;k<8;k++)
+	{
+		int ni=i+dy[k];
+		int nj=j+dx[k];
+		if(ni>=0&&ni<n&&nj>=0&&nj<m&&b[ni][nj]=='*')
+		{
+			cnt++;
+		}
+	}
+	return cnt;
 }
 int main()
 {
-	int n=0,i=0;
-	scanf("%d",&n);
+	int n=0,i=0,j=0,m=0,a[100][100];
+	char b[100][100]={0};
+	scanf("%d %d",&n,&m);
+	getchar();
 	for(i=0;i<n;i++)
 	{
-		scanf("%d",&a[i]);
+		for(j=0;j<m;j++)
+		{
+			scanf("%c",&b[i][j]);
+		}
+		getchar();
 	}
 	for(i=0;i<n;i++)
-	qsort(a,n,sizeof(int),cmp);
-	int m=1;
-	for(i=1;i<n;i++)
 	{
-		if(a[i]!=a[i-1])
+		for(j=0;j<m;j++)
 		{
-			a[m++]=a[i];
+			if(b[i][j]!='*')
+			{
+				a[i][j]=pan(b,i,j,m,n);
+			}
 		}
 	}
-	printf("%d\n",m);
-	for(i=0;i<m;i++)
+	for(i=0;i<n;i++)
 	{
-		printf("%d ",a[i]);
+		for(j=0;j<m;j++)
+		{
+			if(b[i][j]=='*')
+			{
+				printf("*");
+			}
+			else
+			{
+				printf("%d",a[i][j]);
+			}
+		}
+		printf("\n");
 	}
 	return 0;
 }
